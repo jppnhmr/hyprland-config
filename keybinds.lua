@@ -42,8 +42,14 @@ hl.bind(mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 -- WORKSPACES --
 for i = 1, 10 do
     local key = i % 10
-    hl.bind(mod .. " + " .. key,           hl.dsp.focus({ workspace = i }))
-    hl.bind(mod .. " + SHIFT + " .. key,   hl.dsp.window.move({ workspace = i, follow = false }))
+    hl.bind(mod .. " + " .. key,
+        hl.dsp.focus({ workspace = i }),
+        { description = "Focus workspace " .. i }
+    )
+    hl.bind(mod .. " + SHIFT + " .. key,
+        hl.dsp.window.move({ workspace = i, follow = false }),
+        { description = "Move window to workspace " .. i .. " (stay here)" }
+    )
 end
 
 local numpad = { "KP_End", "KP_Down", "KP_Next", "KP_Left", "KP_Begin",
@@ -63,14 +69,20 @@ end)
 
 -- MISC --
 hl.bind(mod .. " + N", bar.reveal)
-
 hl.bind(mod .. " + SHIFT + R",       hl.dsp.exec_cmd("hyprctl reload"))
 hl.bind(mod .. " + CTRL + SHIFT + W",hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/hypr/my_conf/boot-wallpaper.sh")) -- New Wallpaper
 hl.bind(mod .. " + CTRL + SHIFT + I",hl.dsp.exec_cmd(conf .. "/weather-today.sh"))
 hl.bind(mod .. " + SHIFT + F12",     hl.dsp.exec_cmd("poweroff"))
 hl.bind(mod .. " + SHIFT + F11",     hl.dsp.exec_cmd("reboot"))
-hl.bind(mod .. " + SHIFT + U",       hl.dsp.exec_cmd(
-    "kitty --hold -e sh -c 'sudo pacman -Syu --noconfirm; yay -Syu; flatpak update'"))
+hl.bind(mod .. " + SHIFT + U",       
+	hl.dsp.exec_cmd("kitty --hold -e sh -c 'sudo pacman -Syu --noconfirm; yay -Syu; flatpak update'"),
+	{ description="Opens a terminal that runs 'sudo pacman -Syu & yay -Syu & flatpak update'."}
+)
+-- Media Controls
+hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"),	{ locked = true })
+hl.bind("XF86AudioPause",hl.dsp.exec_cmd("playerctl play-pause"), 	{ locked = true })
+hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), 	{ locked = true })
+hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), 		{ locked = true })
     
 -- Brightness
 hl.on("hyprland.start", function()
@@ -91,11 +103,11 @@ hl.bind("SUPER + F2", -- laptop
 ) 
 
 -- Turn the screen off now, for when you step away. Any key or mouse movement wakes it.
-hl.bind(mod .. " + SHIFT + F2", function()
+hl.bind(mod .. " + SHIFT + F1", function()
     hl.timer(function()
         hl.dispatch(hl.dsp.dpms({ action = "off" }))
     end, { timeout = 500, type = "oneshot" })
-end)
+end, { description = "Turn the screen off."})
 
 -- SCREENSHOTS --
 hl.bind(mod .. " + P",        hl.dsp.exec_cmd([[grim -g "$(slurp)" - | wl-copy]]))

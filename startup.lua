@@ -51,6 +51,8 @@ hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 
 -- AUTOSTART --
 hl.on("hyprland.start", function()
+    -- tty1 logs in automatically (so Sunshine is up after a remote wake); lock straight away
+    hl.exec_cmd(os.getenv("HOME") .. "/.local/bin/lock-now")
     hl.exec_cmd("awww-daemon --no-cache")
     hl.exec_cmd(conf .. "/boot-wallpaper.sh")
     hl.exec_cmd("waybar --config " .. waybar_config .. " --style " .. waybar_style)
